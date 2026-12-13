@@ -1,4 +1,5 @@
 public class Main {
+
     /*
     RULES:
         Every expression equals 2000
@@ -24,4 +25,19 @@ public class Main {
 
     Try using a stack like how we did for the pre/in/post fix lab
      */
+
+
+}
+static void main() throws FileNotFoundException {
+
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Please enter file name: ");
+    String fileName = sc.nextLine();
+
+    ReadFile readFile = new ReadFile(fileName);
+    ArrayList<String> lines = readFile.getLines();
+    for(int i = 0; i < lines.size(); i++){
+        System.out.println(lines.get(i));
+    }
+
 }
