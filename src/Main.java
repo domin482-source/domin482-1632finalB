@@ -26,6 +26,23 @@ public class Main {
     Try using a stack like how we did for the pre/in/post fix lab
      */
 
+    public void findProblems(ArrayList<String> lines){
+        HashMap<String, Boolean> explored = new HashMap<>();
+        for (int i = 0; i < lines.size(); i++){
+            System.out.println("Problem " + (i+1));
+            findProbsForLine(lines.get(i), explored);
+        }
+    }
+    //recursive method
+    public boolean findProbsForLine(String line, HashMap<String, Boolean> explored){
+        if (line.equals("=")){
+            //stop code
+        }
+        //find a solution
+        Stack<Character> stack = new Stack<>(); //use stack to split the digits into numbers
+        //if solution exists in explored, skip it and try another one
+        //else print solution with proper indentation and
+    }
 
 }
 static void main() throws FileNotFoundException {
@@ -33,11 +50,16 @@ static void main() throws FileNotFoundException {
     Scanner sc = new Scanner(System.in);
     System.out.print("Please enter file name: ");
     String fileName = sc.nextLine();
-
+/*temp. disabled for testing
     ReadFile readFile = new ReadFile(fileName);
     ArrayList<String> lines = readFile.getLines();
     for(int i = 0; i < lines.size(); i++){
         System.out.println(lines.get(i));
     }
+*/
+    ArrayList<String> lines = new ArrayList<>();
+    lines.add("2100100=");
+    lines.add("77=");
+    lines.add("=");
 
 }
