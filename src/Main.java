@@ -1,3 +1,7 @@
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
 
     /*
@@ -26,40 +30,62 @@ public class Main {
     Try using a stack like how we did for the pre/in/post fix lab
      */
 
-    public void findProblems(ArrayList<String> lines){
-        HashMap<String, Boolean> explored = new HashMap<>();
+    final char[] operators = new char[]{'+','-','*'};
+
+    static void findProblems(String line, int problemNum){
+        System.out.println("Problem " + problemNum);
+        ArrayList<String> answersList = new ArrayList<>();
+        doFindProblems(line);
+    }
+    static void doFindProblems(String line){
+        tryAllCombos(findSplit(line, new ArrayList<>(), 0), 0);
+    }
+    static ArrayList<Integer> findSplit(String line, ArrayList<Integer> split, int pos){
+        if (!(line.charAt(pos) == '=')){
+            for (int end = pos + 1; end < line.length(); end++){
+
+                //catch leading 0's and =
+                if(end > pos + 1 && line.charAt(pos) == '0'){break;}
+                if(end > pos + 1 && line.charAt(pos) == '='){break;}
+
+                if (!split.contains(Integer.parseInt(line.substring(pos, end)))){
+                    split.add(Integer.parseInt(line.substring(pos, end)));
+                }
+
+                findSplit(line, split, end);
+            }
+        } return split;
+    }
+    static void tryAllCombos(ArrayList<Integer> split, int index){
+        int opsNum = split.size() - 1;
+
+    }
+
+
+    static void main() throws FileNotFoundException {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Please enter file name: ");
+        String fileName = sc.nextLine();
+    /*temp. disabled for testing
+        ReadFile readFile = new ReadFile(fileName);
+        ArrayList<String> lines = readFile.getLines();
+        for(int i = 0; i < lines.size(); i++){
+            System.out.println(lines.get(i));
+        }
+    */
+        ArrayList<String> lines = new ArrayList<>();
+        lines.add("2100100=");
+        lines.add("77=");
+        lines.add("=");
+
         for (int i = 0; i < lines.size(); i++){
-            System.out.println("Problem " + (i+1));
-            findProbsForLine(lines.get(i), explored);
+            if (!lines.get(i).equals("=")){
+                findProblems(lines.get(i), (i+1));
+
+            }
         }
-    }
-    //recursive method
-    public boolean findProbsForLine(String line, HashMap<String, Boolean> explored){
-        if (line.equals("=")){
-            //stop code
-        }
-        //find a solution
-        Stack<Character> stack = new Stack<>(); //use stack to split the digits into numbers
-        //if solution exists in explored, skip it and try another one
-        //else print solution with proper indentation and
-    }
 
-}
-static void main() throws FileNotFoundException {
-
-    Scanner sc = new Scanner(System.in);
-    System.out.print("Please enter file name: ");
-    String fileName = sc.nextLine();
-/*temp. disabled for testing
-    ReadFile readFile = new ReadFile(fileName);
-    ArrayList<String> lines = readFile.getLines();
-    for(int i = 0; i < lines.size(); i++){
-        System.out.println(lines.get(i));
+        sc.close();
     }
-*/
-    ArrayList<String> lines = new ArrayList<>();
-    lines.add("2100100=");
-    lines.add("77=");
-    lines.add("=");
-
 }
