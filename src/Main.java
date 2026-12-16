@@ -23,11 +23,14 @@ public class Main {
             if not already tried,
                 return configuration
             continue
-    NOTES:
+    FIRST THOUGHTS:
     This alg may share some ideas with search algorithms, probably
-    using an array of explored strings.
+    using an array of tried strings.
 
     Try using a stack like how we did for the pre/in/post fix lab
+
+    FINAL THOUGHTS:
+    Wow, this turned out a lot different than I was expecting
      */
 
     static final char[] operators = new char[]{'+','-','*'};
@@ -76,6 +79,7 @@ public class Main {
         int term = split.get(0);
         char sign = '+';
 
+
         for (int i = 0; i < opSet.length; i++){
             char operator = opSet[i];
             int nextNumber = split.get(i+1);
@@ -122,17 +126,9 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         System.out.print("Please enter file name: ");
         String fileName = sc.nextLine();
-    /*temp. disabled for testing
+
         ReadFile readFile = new ReadFile(fileName);
         ArrayList<String> lines = readFile.getLines();
-        for(int i = 0; i < lines.size(); i++){
-            System.out.println(lines.get(i));
-        }
-    */
-        ArrayList<String> lines = new ArrayList<>();
-        lines.add("2100100=");
-        lines.add("77=");
-        lines.add("=");
 
         for (int i = 0; i < lines.size(); i++){
             if (!lines.get(i).equals("=")){
